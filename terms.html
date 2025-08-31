@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms & Conditions</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    margin: 0;
+    padding: 2rem;
+  }
+  h1, h2 {
+    color: #38bdf8;
+  }
+  a {
+    color: #38bdf8;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  section {
+    margin-bottom: 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+  header {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  h1 {
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  .lang-select img {
+    width: 32px;
+    height: 20px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="lang-select">
+      <img src="https://flagcdn.com/gb.svg" alt="EN">
+      <img src="https://flagcdn.com/ro.svg" alt="RO">
+      <img src="https://flagcdn.com/hu.svg" alt="HU">
+    </div>
+  </header>
+
+  <h1 data-en="Terms & Conditions" data-ro="Termeni și condiții" data-hu="Felhasználási feltételek">Terms & Conditions</h1>
+
+  <section>
+    <h2 data-en="Introduction" data-ro="Introducere" data-hu="Bevezetés">Introduction</h2>
+    <p data-en="These terms and conditions outline the rules and regulations for the use of this website." 
+       data-ro="Acești termeni și condiții stabilesc regulile și reglementările pentru utilizarea acestui site web." 
+       data-hu="Ez a felhasználási feltételek oldalon található szabályzat meghatározza a weboldal használatának szabályait.">
+      These terms and conditions outline the rules and regulations for the use of this website.
+    </p>
+
+    <h2 data-en="Cookies" data-ro="Cookies" data-hu="Sütik">Cookies</h2>
+    <p data-en="We use cookies to enhance your browsing experience. By using our site, you consent to cookies." 
+       data-ro="Folosim cookies pentru a îmbunătăți experiența de navigare. Prin utilizarea site-ului, sunteți de acord cu cookies." 
+       data-hu="Sütiket használunk a böngészési élmény javítására. A weboldal használatával hozzájárul a sütikhez.">
+      We use cookies to enhance your browsing experience. By using our site, you consent to cookies.
+    </p>
+
+    <h2 data-en="User Responsibilities" data-ro="Responsabilitățile utilizatorului" data-hu="Felhasználói felelősség">User Responsibilities</h2>
+    <p data-en="Users are expected to comply with all applicable laws and regulations while using this site." 
+       data-ro="Se așteaptă ca utilizatorii să respecte toate legile și reglementările aplicabile în timpul utilizării acestui site." 
+       data-hu="A felhasználóktól elvárjuk, hogy a weboldal használata során betartsák az összes vonatkozó törvényt és szabályozást.">
+      Users are expected to comply with all applicable laws and regulations while using this site.
+    </p>
+
+    <h2 data-en="Contact" data-ro="Contact" data-hu="Kapcsolat">Contact</h2>
+    <p data-en="If you have any questions regarding these terms, please contact us via the website form." 
+       data-ro="Dacă aveți întrebări legate de acești termeni, vă rugăm să ne contactați prin formularul de pe site." 
+       data-hu="Ha kérdése van ezen feltételekkel kapcsolatban, kérjük, lépjen kapcsolatba velünk a weboldalon található űrlapon keresztül.">
+      If you have any questions regarding these terms, please contact us via the website form.
+    </p>
+  </section>
+ <p style="text-align:center;">
+    <a href="index.html" data-en="Back to Home" data-ro="Înapoi la Acasă" data-hu="Vissza a Főoldalra">Back to Home</a>
+  </p>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      function switchLang(lang) {
+        const elements = document.querySelectorAll('[data-en]');
+        elements.forEach(el => {
+          if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") {
+            el.placeholder = el.getAttribute(`data-${lang}`);
+          } else {
+            el.textContent = el.getAttribute(`data-${lang}`);
+          }
+        });
+      }
+
+      document.querySelectorAll('.lang-select img').forEach(img => {
+        img.addEventListener('click', () => {
+          const lang = img.alt.toLowerCase();
+          switchLang(lang);
+        });
+      });
+
+      switchLang('en'); // default
+    });
+  </script>
+</body>
+</html>

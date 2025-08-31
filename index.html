@@ -1,0 +1,307 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Power BI Dashboards & Custom Sites</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+
+    /* Cookies consent bar */
+    #cookiesConsent {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10000;
+      font-size: 0.9rem;
+      box-shadow: 0 -2px 6px rgba(0,0,0,0.4);
+    }
+    #cookiesConsent button {
+      margin-left: 0.5rem;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    #cookiesConsent button#accept { background: #38bdf8; color: #0f172a; }
+    #cookiesConsent button#accept:hover { background: #0ea5e9; }
+    #cookiesConsent button#decline { background: #f87171; color: #0f172a; }
+    #cookiesConsent button#decline:hover { background: #ef4444; }
+    /* Modal CSS */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background-color: #1e293b;
+      padding: 2rem;
+      border-radius: 1rem;
+      text-align: center;
+      color: #f8fafc;
+      max-width: 400px;
+      width: 90%;
+    }
+    .close {
+      color: #38bdf8;
+      float: right;
+      font-size: 1.5rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Power BI & Web</div>
+    <nav>
+      <a href="#about" data-en="About" data-ro="Despre" data-hu="Rólunk">About</a>
+      <a href="#projects" data-en="Projects" data-ro="Proiecte" data-hu="Projektek">Projects</a>
+      <a href="#contact" data-en="Contact" data-ro="Contact" data-hu="Kapcsolat">Contact</a>
+    </nav>
+    <div class="lang-select">
+      <img src="https://flagcdn.com/gb.svg" alt="EN">
+      <img src="https://flagcdn.com/ro.svg" alt="RO">
+      <img src="https://flagcdn.com/hu.svg" alt="HU">
+    </div>
+  </header>
+
+  <section class="hero" id="about">
+    <h1 data-en="Complex Power BI Dashboards & Custom Sites" data-ro="Dashboard-uri Power BI complexe & Site-uri personalizate" data-hu="Komplex Power BI műszerfalak és egyedi weboldalak">
+      Complex Power BI Dashboards & Custom Sites
+    </h1>
+    <p data-en="I design data-driven Power BI dashboards and stylish single-page presentation websites that captivate and convert. Let's build something powerful together." data-ro="Concep dashboard-uri Power BI bazate pe date și site-uri de prezentare moderne. Hai să construim ceva puternic împreună." data-hu="Adatokon alapuló Power BI műszerfalakat és modern prezentációs weboldalakat tervezek. Építsünk együtt valami nagyszerűt!">
+      I design data-driven Power BI dashboards and stylish single-page presentation websites that captivate and convert. Let's build something powerful together.
+    </p>
+    <button class="more-button" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})" data-en="More" data-ro="Mai mult" data-hu="Több">More</button>
+  </section>
+
+  <section id="projects">
+    <h2 class="section-title" data-en="Projects" data-ro="Proiecte" data-hu="Projektek" style="text-align:center;">Projects</h2>
+    <div class="projects">
+      <div class="project-card">
+        <h3 data-en="Sales Analytics Dashboard" data-ro="Dashboard de vânzări" data-hu="Értékesítési műszerfal">Sales Analytics Dashboard</h3>
+        <p data-en="Dynamic Power BI dashboard tracking KPIs, trends, and regional sales performance." data-ro="Dashboard Power BI dinamic pentru urmărirea KPI-urilor, tendințelor și performanței regionale." data-hu="Dinamikus Power BI műszerfal KPI-k, trendek és régiós értékesítési teljesítmény követésére.">
+          Dynamic Power BI dashboard tracking KPIs, trends, and regional sales performance.
+        </p>
+      </div>
+      <div class="project-card">
+        <h3 data-en="Marketing Funnel Site" data-ro="Site de marketing" data-hu="Marketing weboldal">Marketing Funnel Site</h3>
+        <p data-en="One-page landing site for a digital campaign with smooth animations and analytics integration." data-ro="Pagină unică pentru o campanie digitală cu animații fluide și integrare analitică." data-hu="Egylapos kampányoldal sima animációkkal és analitikai integrációval.">
+          One-page landing site for a digital campaign with smooth animations and analytics integration.
+        </p>
+      </div>
+      <div class="project-card">
+        <h3 data-en="Finance Reporting Tool" data-ro="Instrument de raportare financiară" data-hu="Pénzügyi jelentési eszköz">Finance Reporting Tool</h3>
+        <p data-en="Custom-built BI dashboard with automated data refresh, forecasting, and executive summaries." data-ro="Dashboard BI personalizat cu actualizare automată a datelor, prognoză și rapoarte executive." data-hu="Egyedi BI műszerfal automatikus adatfrissítéssel, előrejelzéssel és vezetői összefoglalókkal.">
+          Custom-built BI dashboard with automated data refresh, forecasting, and executive summaries.
+        </p>
+      </div>
+    </div>
+    <div class="more-button-wrapper" style="text-align:center;">
+      <button class="more-button" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" data-en="More" data-ro="Mai mult" data-hu="Több">More</button>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="section-title" style="text-align:center;" data-en="Contact Me" data-ro="Contactează-mă" data-hu="Kapcsolat">Contact Me</h2>
+    <form id="contactForm" class="contact-form">
+      <input type="text" name="name" placeholder="Your Name" data-en="Your Name" data-ro="Numele tău" data-hu="Neved" required />
+      <input type="email" name="email" placeholder="Your Email" data-en="Your Email" data-ro="Emailul tău" data-hu="Email címed" required />
+      <textarea name="message" rows="4" placeholder="Your Message" data-en="Your Message" data-ro="Mesajul tău" data-hu="Üzeneted" required></textarea>
+      <button type="submit" data-en="Send Message" data-ro="Trimite mesaj" data-hu="Üzenet küldése">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    <p id="copyright"></p>
+     <p>
+      <a href="terms.html" target="_blank" data-en="Terms & Conditions" data-ro="Termeni și condiții" data-hu="Felhasználási feltételek">Terms & Conditions</a>
+    </p>
+  </footer>
+
+  <!-- Success Modal -->
+  <div id="successModal" class="modal">
+    <div class="modal-content">
+      <span id="closeModal" class="close">&times;</span>
+      <p data-en="Message sent successfully!" data-ro="Mesaj trimis cu succes!" data-hu="Üzenet sikeresen elküldve!">
+        Message sent successfully!
+      </p>
+    </div>
+  </div>
+
+    <!-- Cookies Consent -->
+  <div id="cookiesConsent">
+    <span data-en="We use cookies for site functionality and analytics." data-ro="Folosim cookies pentru funcționalitatea site-ului și analize." data-hu="Cookie-kat használunk az oldal működéséhez és elemzésekhez.">
+      We use cookies for site functionality and analytics.
+    </span>
+    <div>
+      <button id="accept">Accept</button>
+      <button id="decline">Decline</button>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const footerText = { en: "All rights reserved", ro: "Toate drepturile rezervate", hu: "Minden jog fenntartva" };
+      const footerYear = document.getElementById('copyright');
+
+      // Modal elements
+      const modal = document.getElementById('successModal');
+      const closeModal = document.getElementById('closeModal');
+
+      function updateFooter(lang = 'en') {
+        const year = new Date().getFullYear();
+        const name = "Keresztesi Tamas";
+        footerYear.textContent = `© ${year} ${name}. ${footerText[lang]}`;
+      }
+
+      function switchLang(lang) {
+        const elements = document.querySelectorAll('[data-en]');
+        elements.forEach(el => {
+          if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") {
+            el.placeholder = el.getAttribute(`data-${lang}`);
+          } else {
+            el.textContent = el.getAttribute(`data-${lang}`);
+          }
+        });
+        updateFooter(lang);
+      }
+
+      document.querySelectorAll('.lang-select img').forEach(img => {
+        img.addEventListener('click', () => {
+          const lang = img.alt.toLowerCase();
+          switchLang(lang);
+        });
+      });
+
+      const contactForm = document.getElementById('contactForm');
+      contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const data = {
+          name: contactForm.name.value.trim(),
+          email: contactForm.email.value.trim(),
+          message: contactForm.message.value.trim()
+        };
+        try {
+          const response = await fetch('contact.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+          });
+          const text = await response.text();
+          console.log("Server raw response:", text);
+          const result = JSON.parse(text);
+
+          if (result.success) {
+            // Show success modal
+            modal.style.display = 'flex';
+            contactForm.reset();
+          } else {
+            alert('Error: ' + (result.error || 'Unknown error'));
+          }
+        } catch (err) {
+          alert('Network error: ' + err.message);
+        }
+      });
+
+      // Close modal when clicking the X
+      closeModal.addEventListener('click', () => {
+        modal.style.display = 'none';
+      });
+
+      // Close modal when clicking outside the modal content
+      window.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.style.display = 'none';
+        }
+      });
+
+      // Set default language
+      switchLang('en');
+      
+       // Cookies consent
+      const cookiesConsent = document.getElementById('cookiesConsent');
+      document.getElementById('accept').addEventListener('click', () => {
+        cookiesConsent.style.display = 'none';
+        fetch('save_cookies.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ consent: 'yes' })
+        }).catch(err => console.error('Consent save error:', err));
+      });
+      document.getElementById('decline').addEventListener('click', () => {
+        cookiesConsent.style.display = 'none';
+        fetch('save_cookies.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ consent: 'no' })
+        }).catch(err => console.error('Consent save error:', err));
+      });
+
+      if(document.cookie.indexOf("site_consent=")!==-1) cookiesConsent.style.display='none';
+    });
+   
+  </script>
+  <script>
+    // Function to send cookies to PHP
+    function sendCookies(cookieData) {
+      // Make sure cookieData is an object
+      if (typeof cookieData !== "object") {
+        console.error("Cookie data must be an object");
+        return;
+      }
+    
+      fetch('save_cookies.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json' // Important!
+        },
+        body: JSON.stringify(cookieData) // Convert JS object to JSON string
+      })
+      .then(response => {
+        if (!response.ok) {
+          throw new Error("Network response was not ok");
+        }
+        return response.json(); // Parse JSON response from PHP
+      })
+      .then(data => {
+        if (data.success) {
+          console.log("Cookies saved successfully!");
+        } else {
+          console.error("Error saving cookies:", data.error);
+        }
+      })
+      .catch(error => {
+        console.error("Error saving cookies:", error);
+      });
+    }
+    
+    // Example usage:
+    const cookieData = {
+      name: "example_cookie",
+      value: "123",
+      user_ip: "192.168.1.1"
+    };
+    sendCookies(cookieData);
+    
+    </script>
+</body>
+</html>
