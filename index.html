@@ -262,45 +262,40 @@
   </script>
   <script>
     // Function to send cookies to PHP
-    function sendCookies(cookieData) {
-      // Make sure cookieData is an object
-      if (typeof cookieData !== "object") {
-        console.error("Cookie data must be an object");
-        return;
+  function sendCookies(cookieData) {
+    fetch('save_cookies.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(cookieData)
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) {
+        console.log("Saved:", cookieData.name);
+      } else {
+        console.error("Save error:", data.error);
       }
-    
-      fetch('save_cookies.php', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json' // Important!
-        },
-        body: JSON.stringify(cookieData) // Convert JS object to JSON string
-      })
-      .then(response => {
-        if (!response.ok) {
-          throw new Error("Network response was not ok");
-        }
-        return response.json(); // Parse JSON response from PHP
-      })
-      .then(data => {
-        if (data.success) {
-          console.log("Cookies saved successfully!");
-        } else {
-          console.error("Error saving cookies:", data.error);
-        }
-      })
-      .catch(error => {
-        console.error("Error saving cookies:", error);
-      });
-    }
-    
-    // Example usage:
-    const cookieData = {
-      name: "example_cookie",
-      value: "123",
-      user_ip: "192.168.1.1"
-    };
-    sendCookies(cookieData);
+    })
+    .catch(err => console.error("Network error:", err));
+  }
+
+  // Send all cookies automatically
+  function sendAllCookies() {
+    const cookies = document.cookie.split(';');
+    cookies.forEach(c => {
+      let [name, value] = c.split('=');
+      if (name && value) {
+        sendCookies({
+          name: name.trim(),
+          value: value.trim(),
+          consent: null // no decision yet
+        });
+      }
+    });
+  }
+
+  // Run on page load
+  document.addEventListener("DOMContentLoaded", sendAllCookies);
     
     </script>
 </body>
